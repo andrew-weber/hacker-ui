@@ -1,0 +1,40 @@
+:root {
+  --bg-grad-start: #0b0f0c;
+  --bg-grad-end: #000000;
+  --text-color: #0b1f0b; /* not used in dark by default, but kept */
+  --scanline-color: rgba(255,255,255,0.03);
+}
+
+html:not([data-mode]), html[data-mode="dark"] body,
+html:not([data-mode]), html[data-mode="dark"] {
+  /* default to dark */
+  --bg-grad-start: #0b0f0c;
+  --bg-grad-end: #000000;
+  --text-color: #cde6c3;
+  --scanline-color: rgba(255,255,255,0.03);
+}
+
+html[data-mode="light"] {
+  --bg-grad-start: #f6fff6;
+  --bg-grad-end: #e8f5e8;
+  --text-color: #0b1f0b;
+  --scanline-color: rgba(0,0,0,0.04);
+}
+
+html, body {
+  background: radial-gradient(ellipse at top, var(--bg-grad-start) 0%, var(--bg-grad-end) 70%);
+  color: var(--text-color);
+}
+
+.scanlines { position: relative; }
+.scanlines::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--scanline-color), var(--scanline-color) 1px,
+    transparent 2px, transparent 3px
+  );
+  pointer-events: none;
+}
+.crt { filter: contrast(1.05) saturate(1.05); }
